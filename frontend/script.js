@@ -28,7 +28,7 @@ async function runBusinessAnalysis() {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:8000/api/run-business-analysis",
+            "https://ai-business-automation-d35e.onrender.com/api/run-business-analysis",
             {
                 method: "POST",
                 headers: {

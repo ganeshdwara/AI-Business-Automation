@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusinessAI | AI Business Automation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">B</div>
+                <h2>BusinessAI</h2>
+            </div>
+
+            <p class="nav-label">WORKSPACE</p>
+
+            <nav class="navigation">
+                <a href="#dashboard" class="nav-item active">▦ Dashboard</a>
+                <a href="#business-analysis" class="nav-item">◈ Business Analysis</a>
+                <a href="#agents" class="nav-item">◎ AI Agents</a>
+                <a href="#results" class="nav-item">▤ Reports</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <span>System Ready</span>
+                </div>
+                <p>AI Business Automation</p>
+                <small>Powered by Gemini & LangGraph</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">Workspace / Dashboard</p>
+                    <h2>Business Intelligence Dashboard</h2>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="platform-label">AI Platform</span>
+                    <div class="profile-icon">G</div>
+                </div>
+            </header>
+
+            <div class="dashboard-content" id="dashboard">
+
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <div>
+                        <p class="welcome-tag">AI-POWERED BUSINESS AUTOMATION</p>
+                        <h1>Turn your business ideas into<br> intelligent strategies.</h1>
+                        <p class="welcome-description">
+                            Analyse business opportunities, generate strategies,
+                            evaluate finances and create actionable reports
+                            using multiple AI agents.
+                        </p>
+                    </div>
+                    <div class="welcome-graphic">✦</div>
+                </section>
+
+                <!-- Statistics -->
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">◎</div>
+                        <h3>08</h3>
+                        <p>AI Agents</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">◇</div>
+                        <h3>04</h3>
+                        <p>MCP Servers</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">▤</div>
+                        <h3>01</h3>
+                        <p>AI Workflow</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">✧</div>
+                        <h3>AI</h3>
+                        <p>Gemini Powered</p>
+                    </div>
+                </section>
+
+                <!-- Business Input -->
+                <section class="panel input-panel" id="business-analysis">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Start Business Analysis</h2>
+                            <p>Describe your business idea to get started.</p>
+                        </div>
+                        <span class="section-number">01</span>
+                    </div>
+
+                    <label for="businessQuery">Business idea or requirement</label>
+
+                    <textarea
+                        id="businessQuery"
+                        placeholder="Example: Create a business plan for an AI automation startup serving small businesses in India..."
+                    ></textarea>
+
+                    <div class="input-footer">
+                        <p>✦ Your idea will be analysed by 8 specialised AI agents.</p>
+
+                        <button id="runButton" onclick="runBusinessAnalysis()">
+                            Run Business Analysis →
+                        </button>
+                    </div>
+
+                    <p id="status" aria-live="polite"></p>
+                </section>
+
+                <!-- Agents -->
+                <section class="agents-section" id="agents">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Your AI Workforce</h2>
+                            <p>Eight specialised agents working together.</p>
+                        </div>
+                        <span class="section-number">02</span>
+                    </div>
+
+                    <div class="agents-grid">
+
+                        <div class="agent-card">
+                            <span class="agent-icon">⌕</span>
+                            <h3>Research Agent</h3>
+                            <p>Business research and insights</p>
+                        </div>
+
+                        <div class="agent-card">
+                            <span class="agent-icon">◈</span>
+                            <h3>Business Analyst</h3>
+                            <p>Business opportunity analysis</p>
+                        </div>
+
+                        <div class="agent-card">
+                            <span class="agent-icon">✧</span>
+                            <h3>Marketing Strategist</h3>
+                            <p>Marketing plans and positioning</p>
+                        </div>
+
+                        <div class="agent-card">
+                            <span class="agent-icon">₹</span>
+                            <h3>Finance Analyst</h3>
+                            <p>Financial calculations and reports</p>
+                        </div>
+
+                        <div class="agent-card">
+                            <span class="agent-icon">⚙</span>
+                            <h3>Operations Manager</h3>
+                            <p>Operational planning</p>
+                        </div>
+
+                        <div class="agent-card">
+                            <span class="agent-icon">↗</span>
+                            <h3>Sales Strategist</h3>
+                            <p>Sales growth strategies</p>
+                        </div>
+
+                        <div class="agent-card">
+                            <span class="agent-icon">♡</span>
+                            <h3>Customer Support</h3>
+                            <p>Customer support planning</p>
+                        </div>
+
+                        <div class="agent-card">
+                            <span class="agent-icon">▤</span>
+                            <h3>Report Generator</h3>
+                            <p>Final business report</p>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Results -->
+                <section class="panel results-panel" id="results">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Analysis Reports</h2>
+                            <p>Your generated business intelligence reports.</p>
+                        </div>
+                        <span class="section-number">03</span>
+                    </div>
+
+                    <div id="results-content">
+                        <div class="empty-state">
+                            <div class="empty-icon">▤</div>
+                            <h3>No reports generated yet</h3>
+                            <p>Enter your business idea above to generate your first report.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <footer>
+                    <p>BusinessAI · AI Multi-Agent Business Automation System</p>
+                    <p>Powered by Gemini, LangGraph, MCP & MongoDB</p>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

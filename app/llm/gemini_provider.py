@@ -18,18 +18,23 @@ class GeminiProvider:
             raise ValueError("Gemini API key not found!")
 
         self.client = genai.Client(api_key=api_key)
-
         self.model = "gemini-3.5-flash-lite"
 
     def generate_response(self, prompt):
 
-        for attempt in range(5):
+        max_attempts = 5
+
+        for attempt in range(max_attempts):
 
             try:
 
                 response = self.client.models.generate_content(
                     model=self.model,
-                    contents=prompt
+                    contents=prompt,
+                    config={
+                        "max_output_tokens": 600,
+                        "temperature": 0.4
+                    }
                 )
 
                 if not response.text:
@@ -41,14 +46,22 @@ class GeminiProvider:
 
             except Exception as error:
 
-                if "503" in str(error) and attempt < 4:
+                error_message = str(error)
 
-                    wait_time = 5 * (attempt + 1)
+                is_temporary = (
+                    "503" in error_message
+                    or "429" in error_message
+                    or "504" in error_message
+                )
+
+                if is_temporary and attempt < max_attempts - 1:
+
+                    wait_time = 10 * (attempt + 1)
 
                     print(
-                        f"Gemini is busy. Retrying in "
-                        f"{wait_time} seconds... "
-                        f"({attempt + 1}/5)"
+                        f"Gemini temporarily unavailable. "
+                        f"Retrying in {wait_time} seconds "
+                        f"({attempt + 1}/{max_attempts})"
                     )
 
                     time.sleep(wait_time)

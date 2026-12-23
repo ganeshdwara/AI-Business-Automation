@@ -1,11 +1,13 @@
 
+import asyncio
+
 from app.llm.gemini_provider import GeminiProvider
+from app.tools.customer_mcp_client import run_customer_tools
 
 
 class CustomerSupportAgent:
 
     def __init__(self):
-
         self.llm = GeminiProvider()
 
     def handle_customer_queries(self, business_analysis):
@@ -34,3 +36,13 @@ class CustomerSupportAgent:
         response = self.llm.generate_response(prompt)
 
         return response
+
+    def save_customer_information(self, name, email, query):
+
+        result = asyncio.run(run_customer_tools(
+            name=name,
+            email=email,
+            query=query
+        ))
+
+        return result

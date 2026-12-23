@@ -19,52 +19,52 @@ class BusinessReportAgent:
     ):
 
         prompt = f"""
-        You are a professional Business Report Generator.
+        You are a professional Business Intelligence Consultant.
 
-        Combine the following reports into one comprehensive
-        and professional business report.
+        Create a concise and actionable business report
+        using the information provided below.
 
-        RESEARCH REPORT:
+        RESEARCH:
         {research_report}
 
         BUSINESS ANALYSIS:
         {business_analysis}
 
-        MARKETING STRATEGY:
+        MARKETING:
         {marketing_strategy}
 
-        FINANCIAL REPORT:
+        FINANCIAL:
         {financial_report}
 
-        OPERATIONS PLAN:
+        OPERATIONS:
         {operations_plan}
 
-        SALES STRATEGY:
+        SALES:
         {sales_strategy}
 
-        CUSTOMER SUPPORT PLAN:
+        CUSTOMER SUPPORT:
         {customer_support_plan}
 
-        Prepare the final report with these sections:
+        Use these sections:
 
         1. Executive Summary
         2. Business Overview
         3. Market Opportunities
-        4. Business Strategy
-        5. Marketing Plan
-        6. Financial Overview
-        7. Operations Plan
-        8. Sales Strategy
-        9. Customer Support Plan
-        10. Risks and Challenges
-        11. Final Recommendations
+        4. Marketing and Sales Strategy
+        5. Financial Overview
+        6. Operations and Customer Support
+        7. Risks and Challenges
+        8. Final Recommendations
 
-        Requirements:
-        - Avoid unnecessary repetition.
-        - Organise information clearly.
-        - Highlight important business insights.
-        - Keep financial figures clearly labelled as estimates.
-        - Provide practical recommendations.
+        Instructions:
+        - Keep the complete report under 700 words.
+        - Use clear headings and bullet points.
+        - Avoid repeating information.
+        - Highlight the most important insights.
+        - Label financial figures as estimates.
+        - Do not invent verified market data.
+        - Give practical recommendations.
+        - Use simple professional English.
         """
 
         response = self.llm.generate_response(prompt)

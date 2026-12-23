@@ -3,6 +3,7 @@ import asyncio
 
 from app.llm.gemini_provider import GeminiProvider
 from app.tools.research_mcp_client import run_research_tools
+from app.tools.research_database_client import save_research_to_database
 
 
 class ResearchAgent:
@@ -12,12 +13,10 @@ class ResearchAgent:
 
     def research(self, query):
 
-        # Step 1: Call Research MCP tools
         research_data = asyncio.run(
             run_research_tools(query)
         )
 
-        # Step 2: Send MCP results to Gemini
         prompt = f"""
         You are a professional Business Research Analyst.
 
@@ -43,4 +42,13 @@ class ResearchAgent:
         - Mention when additional research is required.
         """
 
-        return self.llm.generate_response(prompt)
+        report = self.llm.generate_response(prompt)
+
+        # Save research report into MongoDB
+        save_result = asyncio.run(
+            save_research_to_database(query, report)
+        )
+
+        print("\nMongoDB:", save_result)
+
+        return report

@@ -122,15 +122,25 @@ builder.add_node("customer_support", customer_support_node)
 builder.add_node("business_report", business_report_node)
 
 
+
 # 12. Connect nodes
+
 builder.add_edge(START, "research")
 builder.add_edge("research", "business_analysis")
 builder.add_edge("business_analysis", "marketing_strategy")
 builder.add_edge("marketing_strategy", "finance_analysis")
+
+# Run three independent agents in parallel
 builder.add_edge("finance_analysis", "operations_management")
-builder.add_edge("operations_management", "sales_strategy")
-builder.add_edge("sales_strategy", "customer_support")
-builder.add_edge("customer_support", "business_report")
+builder.add_edge("finance_analysis", "sales_strategy")
+builder.add_edge("finance_analysis", "customer_support")
+
+# Wait for all three agents to finish
+builder.add_edge(
+    ["operations_management", "sales_strategy", "customer_support"],
+    "business_report"
+)
+
 builder.add_edge("business_report", END)
 
 # 13. Compile workflow

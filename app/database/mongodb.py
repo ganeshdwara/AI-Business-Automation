@@ -9,7 +9,10 @@ load_dotenv()
 MONGODB_URI = os.getenv("MONGODB_URI")
 
 if not MONGODB_URI:
-    raise ValueError("MONGODB_URI not found in .env file")
+    raise ValueError(
+        "MONGODB_URI environment variable is missing. "
+        "Check your local .env file or Render environment settings."
+    )
 
 client = MongoClient(MONGODB_URI)
 

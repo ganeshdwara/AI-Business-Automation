@@ -1,5 +1,7 @@
 
 import asyncio
+import os
+import sys
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
@@ -13,8 +15,9 @@ async def calculate_financial_metrics(
 ):
 
     server_params = StdioServerParameters(
-        command="python",
-        args=["-m", "app.tools.mcp_servers.finance_server"]
+        command=sys.executable,
+        args=["-m", "app.tools.mcp_servers.finance_server"],
+        env=os.environ.copy()
     )
 
     async with stdio_client(server_params) as (read, write):

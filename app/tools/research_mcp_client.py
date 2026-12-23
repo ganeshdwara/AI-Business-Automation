@@ -1,5 +1,7 @@
 
 import asyncio
+import os
+import sys
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
@@ -8,8 +10,9 @@ from mcp.client.stdio import stdio_client
 async def run_research_tools(query):
 
     server_params = StdioServerParameters(
-        command="python",
-        args=["-m", "app.tools.mcp_servers.research_server"]
+        command=sys.executable,
+        args=["-m", "app.tools.mcp_servers.research_server"],
+        env=os.environ.copy()
     )
 
     async with stdio_client(server_params) as (read, write):
@@ -18,19 +21,16 @@ async def run_research_tools(query):
 
             await session.initialize()
 
-            # Tool 1: Business topic research
             topic_result = await session.call_tool(
                 "search_business_topic",
                 arguments={"topic": query}
             )
 
-            # Tool 2: Market insights
             market_result = await session.call_tool(
                 "get_market_insights",
                 arguments={"industry": query}
             )
 
-            # Tool 3: Competitor analysis
             competitor_result = await session.call_tool(
                 "analyse_competitors",
                 arguments={"competitor_data": query}

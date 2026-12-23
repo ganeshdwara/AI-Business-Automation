@@ -1,5 +1,7 @@
 
 import asyncio
+import os
+import sys
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
@@ -8,8 +10,9 @@ from mcp.client.stdio import stdio_client
 async def save_research_to_database(topic, report):
 
     server_params = StdioServerParameters(
-        command="python",
-        args=["-m", "app.tools.mcp_servers.database_server"]
+        command=sys.executable,
+        args=["-m", "app.tools.mcp_servers.database_server"],
+        env=os.environ.copy()
     )
 
     async with stdio_client(server_params) as (read, write):

@@ -1,5 +1,7 @@
 
 import asyncio
+import os
+import sys
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
@@ -8,8 +10,9 @@ from mcp.client.stdio import stdio_client
 async def run_customer_tools(name, email, query):
 
     server_params = StdioServerParameters(
-        command="python",
-        args=["-m", "app.tools.mcp_servers.customer_server"]
+        command=sys.executable,
+        args=["-m", "app.tools.mcp_servers.customer_server"],
+        env=os.environ.copy()
     )
 
     async with stdio_client(server_params) as (read, write):
@@ -18,7 +21,6 @@ async def run_customer_tools(name, email, query):
 
             await session.initialize()
 
-            # List available customer tools
             tools = await session.list_tools()
 
             print("Available Customer MCP Tools:")
@@ -26,7 +28,6 @@ async def run_customer_tools(name, email, query):
             for tool in tools.tools:
                 print("-", tool.name)
 
-            # Save customer
             save_result = await session.call_tool(
                 "save_customer",
                 arguments={
@@ -39,11 +40,10 @@ async def run_customer_tools(name, email, query):
             print("\nSave Result:")
             print(save_result.content[0].text)
 
-            # Retrieve customer
             get_result = await session.call_tool(
                 "get_customer",
                 arguments={
-                    "email": "rahul@example.com"
+                    "email": email
                 }
             )
 
@@ -52,4 +52,10 @@ async def run_customer_tools(name, email, query):
 
 
 if __name__ == "__main__":
-    asyncio.run(run_customer_tools())
+    asyncio.run(
+        run_customer_tools(
+            "Test Customer",
+            "test@example.com",
+            "Product enquiry"
+        )
+    )

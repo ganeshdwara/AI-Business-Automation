@@ -1,4 +1,53 @@
 
+async function waitForBackend(status) {
+
+    const healthURL =
+        "https://ai-business-automation-d35e.onrender.com/health";
+
+    const maxWaitTime = 90000; // 90 seconds
+    const startTime = Date.now();
+
+    status.textContent = "Checking AI services...";
+
+    while (Date.now() - startTime < maxWaitTime) {
+
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 10000);
+
+        try {
+
+            const response = await fetch(healthURL, {
+                method: "GET",
+                cache: "no-store",
+                signal: controller.signal
+            });
+
+            if (response.ok) {
+                status.textContent = "✓ AI services are ready. Starting analysis...";
+                return;
+            }
+
+        } catch (error) {
+            // Backend may still be starting.
+        } finally {
+            clearTimeout(timeout);
+        }
+
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+        const remaining = Math.max(0, 90 - elapsed);
+
+        status.textContent =
+            `Initializing AI Services... Please wait. (${remaining}s remaining)`;
+
+        await new Promise(resolve => setTimeout(resolve, 3000));
+    }
+
+    throw new Error(
+        "Our AI services are taking longer than expected to start. Please try again shortly."
+    );
+}
+
+
 async function runBusinessAnalysis() {
 
     const query = document.getElementById("businessQuery").value.trim();
@@ -13,20 +62,42 @@ async function runBusinessAnalysis() {
     }
 
     button.disabled = true;
-    button.textContent = "Analysing...";
-    status.textContent = "AI agents are analysing your business idea. Please wait...";
+    button.textContent = "Connecting to AI Services...";
     status.style.color = "#3157d5";
 
     results.innerHTML = `
         <div class="empty-state">
             <div class="empty-icon">✧</div>
-            <h3>Business analysis in progress</h3>
-            <p>Our AI agents are working together to generate your reports.</p>
+            <h3>Initializing AI Services</h3>
+            <p>
+                Our AI analysis system is starting up after a period
+                of inactivity. This may take approximately 50–90 seconds.
+                Please keep this page open.
+            </p>
         </div>
     `;
 
     try {
 
+        // Step 1: Check whether Render backend is ready
+        await waitForBackend(status);
+
+        button.textContent = "Analysing...";
+
+        status.textContent =
+            "AI agents are analysing your business idea. Please wait...";
+
+        results.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">✧</div>
+                <h3>Business analysis in progress</h3>
+                <p>
+                    Our AI agents are working together to generate your reports.
+                </p>
+            </div>
+        `;
+
+        // Step 2: Submit business analysis only once
         const response = await fetch(
             "https://ai-business-automation-d35e.onrender.com/api/run-business-analysis",
             {
@@ -46,7 +117,8 @@ async function runBusinessAnalysis() {
             throw new Error(data.detail || "Business analysis failed.");
         }
 
-        status.textContent = "✓ Business analysis completed successfully!";
+        status.textContent =
+            "✓ Business analysis completed successfully!";
         status.style.color = "#16a34a";
 
         const agentResults = [
@@ -93,8 +165,9 @@ async function runBusinessAnalysis() {
         results.innerHTML = `
             <div class="empty-state">
                 <div class="empty-icon">!</div>
-                <h3>Analysis could not be completed</h3>
-                <p>Please check your backend server and try again.</p>
+                <h3>Unable to complete business analysis</h3>
+                <p>${error.message}</p>
+                <p>Please try again shortly.</p>
             </div>
         `;
 
@@ -105,6 +178,7 @@ async function runBusinessAnalysis() {
 
     }
 }
+
 
 // Sidebar Navigation Active State
 
